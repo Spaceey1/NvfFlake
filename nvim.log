@@ -1,0 +1,6 @@
+WRN 2026-11-28T14:49:49.058 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0
+WRN 2026-11-28T14:49:49.598 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0
+WRN 2026-11-28T14:51:01.500 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0
+WRN 2026-11-28T14:51:02.353 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0
+WRN 2026-11-28T14:54:03.547 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0
+WRN 2026-11-28T15:13:10.763 ?.3        server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvf.3.0

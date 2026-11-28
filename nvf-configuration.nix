@@ -1,5 +1,6 @@
 { ... }:
 {
+  imports = [ ./language-binaries.nix ];
   vim = {
     keymaps = [
       {
@@ -81,6 +82,9 @@
       config = {
         virtual_text = true;
       };
+      presets = {
+        deadnix.enable = true;
+      };
     };
     telescope = {
       enable = true;
@@ -97,26 +101,19 @@
     };
     lsp = {
       enable = true;
-      servers = {
-        rust-analyzer = {
-          enable = true;
-          opts = {
-            diagnostics = {
-              enable = true;
-            };
-          };
-        };
+      mappings = {
+        goToDefinition = "gd";
       };
     };
     treesitter = {
       indent.enable = true;
-      fold = true;
       autotagHtml = true;
     };
     autopairs.nvim-autopairs.enable = true;
     options = {
       shiftwidth = 2;
-      foldlevel = 6;
+      foldlevel = 99;
+      foldlevelstart = 99;
       scrolloff = 18;
       sidescrolloff = 10;
       mouse = "";
@@ -138,11 +135,15 @@
       go.enable = true;
       rust.enable = true;
       python.enable = true;
-      lua.enable = true;
+      lua = {
+        enable = true;
+        extensions.lazydev.enable = true;
+      };
       java.enable = true;
       fish.enable = true;
       bash.enable = true;
       csharp.enable = true;
+      json.enable = true;
     };
     luaConfigRC.theme = "vim.cmd([[${builtins.readFile ./theme.vim}]])";
     statusline.lualine = {
@@ -154,14 +155,17 @@
           separator.right = "";
         }
       ];
-      setupOpts.sections.lualine_y = [];
-      setupOpts.sections.lualine_z = [];
+      setupOpts.sections.lualine_y = [ ];
+      setupOpts.sections.lualine_z = [ ];
     };
     ui.borders = {
       enable = true;
       globalStyle = "shadow"; # Options: "none", "single", "double", "rounded", "solid", "shadow"
     };
     ui.colorizer = {
+      enable = true;
+    };
+    ui.nvim-ufo = {
       enable = true;
     };
     clipboard = {
@@ -176,12 +180,10 @@
         cyclePrevious = "ch";
         closeCurrent = "qq";
       };
+      setupOpts.options = {
+        show_buffer_close_icons = false;
+      };
     };
-    extraLuaFiles = [
-      (builtins.toFile "config.lua" "
-        vim.cmd('cnoreabbrev q q!')
-        vim.cmd('cnoreabbrev wq wqa!')
-      ")
-    ];
+    extraLuaFiles = [ ./commands.lua ];
   };
 }
