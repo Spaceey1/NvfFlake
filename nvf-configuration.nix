@@ -78,7 +78,7 @@
       {
         key = "qq";
         mode = "n";
-        action = ":bdelete<Cr>";
+        action = ":bdelete!<Cr>";
       }
     ];
     formatter.conform-nvim.enable = true;
