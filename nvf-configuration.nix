@@ -75,6 +75,11 @@
         mode = "n";
         action = ":Vexplore<Cr>";
       }
+      {
+        key = "qq";
+        mode = "n";
+        action = ":bdelete<Cr>";
+      }
     ];
     formatter.conform-nvim.enable = true;
     diagnostics = {
