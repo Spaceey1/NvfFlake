@@ -1,46 +1,40 @@
-local function has_multiple_listed_buffers()
-  local listed_buffers = vim.tbl_filter(function(bufnr)
-    return vim.api.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buflisted
-  end, vim.api.nvim_list_bufs())
-
-  return #listed_buffers > 1
+local function has_another_listed_buffer()
+  local current_buffer = vim.api.nvim_get_current_buf()
+  for _, buffer in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+    if buffer.bufnr ~= current_buffer then
+      return true
+    end
+  end
+  return false
 end
 
-local function close_current_buffer_or_quit()
-  if has_multiple_listed_buffers() then
-    require("bufdelete").bufdelete(0, true)
+local function close_focused_window_or_buffer()
+  local window = vim.api.nvim_win_get_config(0)
+  if window.relative ~= "" or window.external or vim.fn.winlayout()[1] ~= "leaf" then
+    vim.cmd("close")
+  elseif vim.fn.tabpagenr("$") == 1 and has_another_listed_buffer() then
+    require("bufdelete").bufdelete(0, false)
   else
-    vim.cmd("q!")
+    vim.cmd("quit")
   end
 end
 
-function _G.nvf_q()
-  close_current_buffer_or_quit()
-end
-
--- Close the current buffer with :q when more than one listed buffer is open.
--- With a single listed buffer, force-quit without prompting to save.
-function _G.nvf_q_abbreviation()
-  local is_q_command = vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == "q"
-  if not is_q_command then
-    return "q"
+vim.api.nvim_create_user_command("NvfClose", function(opts)
+  if opts.bang then
+    vim.cmd("quit!")
+  else
+    close_focused_window_or_buffer()
   end
+end, { bang = true })
 
-  return has_multiple_listed_buffers() and "lua _G.nvf_q()" or "q!"
-end
-
--- Write only the current buffer with :w, then close the current buffer or quit.
-function _G.nvf_wq_abbreviation()
-  local is_wq_command = vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == "wq"
-  return is_wq_command and "lua _G.nvf_wq()" or "wq"
-end
-
-function _G.nvf_wq()
-  local write_succeeded = pcall(vim.cmd, "write")
-  if write_succeeded then
-    close_current_buffer_or_quit()
+vim.api.nvim_create_user_command("NvfWriteClose", function(opts)
+  if opts.bang then
+    vim.cmd("wq!")
+  else
+    vim.cmd("write")
+    close_focused_window_or_buffer()
   end
-end
+end, { bang = true })
 
-vim.cmd("cnoreabbrev <expr> q v:lua.nvf_q_abbreviation()")
-vim.cmd("cnoreabbrev <expr> wq v:lua.nvf_wq_abbreviation()")
+vim.cmd([[cnoreabbrev <expr> q getcmdtype() ==# ':' && getcmdline() ==# 'q' ? 'NvfClose' : 'q']])
+vim.cmd([[cnoreabbrev <expr> wq getcmdtype() ==# ':' && getcmdline() ==# 'wq' ? 'NvfWriteClose' : 'wq']])
