@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, pkgs, ... }:
 {
   imports = [ ./language-binaries.nix ];
   vim = {
@@ -109,7 +109,10 @@
       mappings = {
         goToDefinition = "gd";
       };
-      servers.nil.settings.nil.nix.flake.autoEvalInputs = true;
+      servers.nixd.cmd = lib.mkForce [
+        (lib.getExe pkgs.nixd)
+        "--semantic-tokens=true"
+      ];
     };
     treesitter = {
       indent.enable = true;
@@ -137,7 +140,10 @@
         enable = true;
         cHeader = true;
       };
-      nix.enable = true;
+      nix = {
+        enable = true;
+        lsp.servers = [ "nixd" ];
+      };
       go.enable = true;
       rust.enable = true;
       python.enable = true;
