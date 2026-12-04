@@ -33,7 +33,7 @@
       {
         key = "<C-space>";
         mode = "n";
-        action = ":botright 10split | terminal<CR>";
+        action = ":70vsplit | terminal<CR>";
       }
       {
         key = "<Esc>";
