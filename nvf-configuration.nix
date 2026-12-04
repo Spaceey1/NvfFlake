@@ -81,6 +81,10 @@
         action = ":Bdelete!<Cr>";
       }
     ];
+    filetree.nvimTree = {
+      enable = true;
+      setupOpts.disable_netrw = true;
+    };
     formatter.conform-nvim.enable = true;
     diagnostics = {
       enable = true;
