@@ -84,6 +84,19 @@
     filetree.nvimTree = {
       enable = true;
       setupOpts.disable_netrw = true;
+      mappings.toggle = "<leader>tt";
+      setupOpts.on_attach = lib.generators.mkLuaInline ''
+        function(bufnr)
+          local api = require("nvim-tree.api")
+          api.map.on_attach.default(bufnr)
+          vim.keymap.del("n", "<Tab>", { buffer = bufnr })
+          vim.keymap.set("n", "<Space>", api.node.open.preview, {
+            buffer = bufnr,
+            desc = "nvim-tree: Open Preview",
+            nowait = true;
+          })
+        end
+      '';
     };
     formatter.conform-nvim.enable = true;
     diagnostics = {
