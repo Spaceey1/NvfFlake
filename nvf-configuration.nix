@@ -109,6 +109,7 @@
       mappings = {
         goToDefinition = "gd";
       };
+      servers.nil.settings.nil.nix.flake.autoEvalInputs = true;
     };
     treesitter = {
       indent.enable = true;
