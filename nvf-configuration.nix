@@ -109,10 +109,13 @@
       mappings = {
         goToDefinition = "gd";
       };
-      servers.nixd.cmd = lib.mkForce [
-        (lib.getExe pkgs.nixd)
-        "--semantic-tokens=true"
-      ];
+      servers.nixd = {
+        cmd = lib.mkForce [
+          (lib.getExe pkgs.nixd)
+          "--semantic-tokens=true"
+        ];
+        settings.nixd.formatting.command = [ (lib.getExe pkgs.nixfmt) ];
+      };
     };
     treesitter = {
       indent.enable = true;
