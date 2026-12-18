@@ -108,7 +108,7 @@
     diagnostics = {
       enable = true;
       config = {
-        virtual_text = true;
+        virtual_lines = true;
       };
       presets = {
         deadnix.enable = true;
