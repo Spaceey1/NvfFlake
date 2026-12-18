@@ -31,11 +31,6 @@
         action = "<C-i>";
       }
       {
-        key = "<C-space>";
-        mode = "n";
-        action = ":70vsplit | terminal<CR>";
-      }
-      {
         key = "<Esc>";
         mode = "t";
         action = "<C-\\><C-n>";
@@ -85,6 +80,7 @@
       enable = true;
       setupOpts.disable_netrw = true;
       mappings.toggle = "<leader>tt";
+      openOnSetup = false;
       setupOpts.on_attach = lib.generators.mkLuaInline ''
         function(bufnr)
           local api = require("nvim-tree.api")
@@ -92,6 +88,21 @@
           vim.keymap.del("n", "<Tab>", { buffer = bufnr })
         end
       '';
+    };
+    terminal.toggleterm = {
+      enable = true;
+      mappings = {
+        open = "<C-space>";
+      };
+      setupOpts = {
+        direction = "vertical";
+      };
+      lazygit = {
+        enable = true;
+        mappings = {
+          open = "<leader>git";
+        };
+      };
     };
     formatter.conform-nvim.enable = true;
     diagnostics = {
@@ -114,6 +125,9 @@
       enable = true;
       mappings = {
         close = "<C-c>";
+        next = "<C-j>";
+        previous = "<C-k>";
+        confirm = "<Tab>";
       };
     };
     lsp = {
